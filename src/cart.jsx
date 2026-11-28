@@ -1,12 +1,45 @@
 import { Link } from "react-router";
+import { useOutletContext } from "react-router";
 
 const Cart = () => {
+
+  const [cartCount, setCartCount] = useOutletContext();
+
   return (
     <>
-      <p>Hi, I am Cart Page!</p>
-      <Link to="/">Click here to go back</Link>
-    </>
-  );
-};
+      <h1>Cart</h1>
+      <table>
+        <thead>
+          Check Out Items
+          <td>{cartCount}</td>
+        </thead>
+        <tbody>
 
-export default Cart;
+          <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+            
+
+          <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+            
+          <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+
+        </tbody>
+
+      </table>
+      
+    </>
+  )
+}
+
+export default Cart

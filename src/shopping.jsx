@@ -1,38 +1,46 @@
-import { Link } from "react-router";
 import {useState} from "react"
 import { useOutletContext } from "react-router";
 
 
 const Shopping = () => {
-  const [cartCount, setCartCount] = useOutletContext();
+  const [cartCount, setCartCount, cartItems, setCartItems] = useOutletContext();
 
 
   return (
     <>
     <h1>Shopping Page</h1>
+
       < ProductCards
         title = {"Item 1"}
-        cartCount =  {cartCount}
+    
+        cartCount = {cartCount}
         setCartCount = {setCartCount}
+        cartItems = {cartItems}
+        setCartItems = {setCartItems}
       />
 
       < ProductCards
        title = {"Item 2"}
-       cartCount =  {cartCount}
+       cartCount = {cartCount}
        setCartCount = {setCartCount}
+       cartItems = {cartItems}
+       setCartItems = {setCartItems}
       />
 
       < ProductCards
        title = {"Item 3"}
-       cartCount =  {cartCount}
+       cartCount = {cartCount}
        setCartCount = {setCartCount}
+       cartItems = {cartItems}
+       setCartItems = {setCartItems}
       />
+
     </>
   );
 };
 
 
-const ProductCards = ({title, cartCount, setCartCount})=> {
+const ProductCards = ({title, cartData, setCartData, cartCount, setCartCount, cartItems, setCartItems})=> {
 
   const [itemCount, setItemCount] = useState(1) //handles decrement/increment items
   
@@ -58,10 +66,14 @@ const ProductCards = ({title, cartCount, setCartCount})=> {
   }
 
 
-  const incrementCartCount = () => { // handles adding to cart 
+  const incrementCartData = () => {
     setCartCount(cartCount+itemCount)
-    
   }
+
+  const sendInfo = () => {
+    setCartItems((prevItems) => [...prevItems, {title, itemCount}]);
+  }
+  
 
   return (
     <>
@@ -93,12 +105,12 @@ const ProductCards = ({title, cartCount, setCartCount})=> {
 
           </div>
       
-        <button onClick = {incrementCartCount}>Add To Cart</button>
+        <button onClick = {()=> {incrementCartData(); sendInfo ();}}>Add To Cart</button>
         </div>
       </div>
    
     </>
-  );
+  )
 
 }
 

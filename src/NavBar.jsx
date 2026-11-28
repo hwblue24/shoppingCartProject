@@ -6,9 +6,9 @@ import {useState} from "react";
 import './App.css'
 
 const NavBar = () => {
-  
-  const [cartCount, setCartCount] = useState(null); //handles cartCount
-  
+  const [cartCount, setCartCount] = useState(null)
+
+  const [cartItems, setCartItems] = useState([]);
 
   return (
     
@@ -18,17 +18,17 @@ const NavBar = () => {
           <Link to ="">Home</Link>
         </li>
         <li>
-          <Link to = "shopping">Shopping{cartCount}</Link>
+          <Link to = "shopping">Shopping</Link>
         </li>
         <li>
-          <Link to ="cart">Cart</Link>
+          <Link to ="cart">Cart{cartCount}</Link>
         </li>
       </ul>
       <hr />
-      <Outlet context={[cartCount, setCartCount]} />;
+      <Outlet context={[cartCount, setCartCount, cartItems, setCartItems ]} />;
       
     </div>
-  );
+  )
 };
 
 export default NavBar;
