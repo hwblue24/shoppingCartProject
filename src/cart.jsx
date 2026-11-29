@@ -3,7 +3,17 @@ import { useOutletContext } from "react-router";
 
 const Cart = () => {
 
-  const [cartCount, setCartCount] = useOutletContext();
+  const [cartCount, , cartItems, ] = useOutletContext();
+
+  const table = cartItems.map(item => 
+    <tr> 
+      <td>
+        {item.title}
+      </td>
+      <td>
+        {item.itemCount}
+      </td>
+    </tr>)
 
   return (
     <>
@@ -14,28 +24,8 @@ const Cart = () => {
           <td>{cartCount}</td>
         </thead>
         <tbody>
-
-          <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-            
-
-          <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-            
-          <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-
+          {table}
         </tbody>
-
       </table>
       
     </>
