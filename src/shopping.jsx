@@ -4,14 +4,14 @@ import { useOutletContext } from "react-router";
 
 const Shopping = () => {
   const [cartCount, setCartCount, cartItems, setCartItems] = useOutletContext();
+  
 
   return (
     <>
       <h1>Shopping Page</h1>
 
       <ProductCards
-        title={"Item 1"}
-        productNum={1}
+        productNum={5}
         cartCount={cartCount}
         setCartCount={setCartCount}
         cartItems={cartItems}
@@ -19,8 +19,7 @@ const Shopping = () => {
       />
 
       <ProductCards
-        title={"Item 2"}
-        productNum={2}
+        productNum={6}
         cartCount={cartCount}
         setCartCount={setCartCount}
         cartItems={cartItems}
@@ -28,8 +27,7 @@ const Shopping = () => {
       />
 
       <ProductCards
-        title={"Item 3"}
-        productNum={3}
+        productNum={7}
         cartCount={cartCount}
         setCartCount={setCartCount}
         cartItems={cartItems}
@@ -39,15 +37,23 @@ const Shopping = () => {
   );
 };
 
-const ProductCards = ({title, cartCount, setCartCount, cartItems, setCartItems, productNum}) => {
+const ProductCards = ({cartCount, setCartCount, setCartItems, productNum}) => {
 
   const [itemCount, setItemCount] = useState(1);
   const [imageURL, setImageURL] = useState(null);
+  const [title, setTitle] = useState(null)
+  const [price, setPrice] = useState(null)
 
   useEffect(() => {
     fetch(`https://fakestoreapi.com/products/${productNum}`)
       .then((response) => response.json())
-      .then((response) => setImageURL(response.image))
+      .then((response) => {
+
+        setImageURL(response.image)
+        setTitle(response.title)
+        setPrice(response.price)
+
+      })
       .catch((error) => console.log(error));
   }, []);
 
@@ -84,6 +90,7 @@ const ProductCards = ({title, cartCount, setCartCount, cartItems, setCartItems, 
           <div>
             {title}
             <img src={imageURL} />
+            ${price}
           </div>
           <div className="itemQuantityParent">
             <button className="decrement" onClick={decrementItem}>
