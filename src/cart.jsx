@@ -4,11 +4,15 @@ import { useOutletContext } from "react-router";
 const Cart = () => {
 
   const [cartCount, , cartItems, ] = useOutletContext();
+  //const subTotal = cartItems.
 
   const table = cartItems.map(item => 
     <tr> 
       <td>
         {item.title}
+      </td>
+      <td>
+        {item.price}
       </td>
       <td>
         {item.itemCount}
@@ -26,6 +30,15 @@ const Cart = () => {
         <tbody>
           {table}
         </tbody>
+        <tr>
+          <td></td>
+        </tr>
+        <thead>
+          Sub Total  
+        </thead>
+        <thead>
+          Total 
+        </thead>
       </table>
       
     </>

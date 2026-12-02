@@ -37,7 +37,7 @@ const Shopping = () => {
   );
 };
 
-const ProductCards = ({cartCount, setCartCount, setCartItems, productNum}) => {
+const ProductCards = ({cartCount, setCartCount, cartItems, setCartItems, productNum}) => {
 
   const [itemCount, setItemCount] = useState(1);
   const [imageURL, setImageURL] = useState(null);
@@ -76,11 +76,41 @@ const ProductCards = ({cartCount, setCartCount, setCartItems, productNum}) => {
   };
 
   const incrementCartData = () => {
+    if(itemCount ===1) {
+
+    }
     setCartCount(cartCount + itemCount);
   };
 
   const sendInfo = () => {
-    setCartItems((prevItems) => [...prevItems, {title, itemCount}]);
+
+    
+
+    setCartItems((prevItems) => {
+
+      // if the cartItems is not empty and has
+      // at least 1 object check to see if that object is already included
+      
+      const hasCartItem = prevItems.some(prevItem => prevItem.title === title) 
+      
+      if (hasCartItem) {
+
+        return prevItems.map(prevItem =>
+          prevItem.title === title
+            ? { ...prevItem, itemCount: Number(prevItem.itemCount) + Number(itemCount) }
+            : prevItem
+        );
+    
+      } else {
+    
+        return [...prevItems, { title, price, itemCount }];
+    
+      }
+    
+
+      
+    })
+
   };
 
   return (
@@ -113,7 +143,7 @@ const ProductCards = ({cartCount, setCartCount, setCartItems, productNum}) => {
             </button>
           </div>
 
-          <button onClick={() => {incrementCartData(); sendInfo();}}>
+          <button onClick={() => {incrementCartData(); sendInfo(); console.log(cartItems)}}>
             Add To Cart
           </button>
         </div>
