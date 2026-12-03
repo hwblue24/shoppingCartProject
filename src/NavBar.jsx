@@ -3,15 +3,14 @@ import { Outlet } from "react-router";
 import { Link } from "react-router";
 import { useState } from "react";
 
-import './App.css'
-
 const NavBar = () => {
   const [cartCount, setCartCount] = useState(null);
   const [cartItems, setCartItems] = useState([]);
 
   return (
-    <div>
-      <ul>
+    <div className = "flex flex-col min-h-100dvh"> 
+
+      <ul className = "flex justify-around items-center  h-[10dvh]" >
         <li>
           <Link to="">Home</Link>
         </li>
@@ -22,8 +21,13 @@ const NavBar = () => {
           <Link to="cart">Cart{cartCount}</Link>
         </li>
       </ul>
+
       <hr />
-      <Outlet context={[cartCount, setCartCount, cartItems, setCartItems]} />
+
+      <div className = "flex-1">
+        <Outlet context={[cartCount, setCartCount, cartItems, setCartItems]} />
+      </div> 
+
     </div>
   )
 };

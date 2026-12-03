@@ -76,9 +76,6 @@ const ProductCards = ({cartCount, setCartCount, cartItems, setCartItems, product
   };
 
   const incrementCartData = () => {
-    if(itemCount ===1) {
-
-    }
     setCartCount(cartCount + itemCount);
   };
 
@@ -93,20 +90,20 @@ const ProductCards = ({cartCount, setCartCount, cartItems, setCartItems, product
       
       const hasCartItem = prevItems.some(prevItem => prevItem.title === title) 
       
-      if (hasCartItem) {
+if (hasCartItem) {
 
-        return prevItems.map(prevItem =>
-          prevItem.title === title
-            ? { ...prevItem, itemCount: Number(prevItem.itemCount) + Number(itemCount) }
-            : prevItem
-        );
-    
-      } else {
-    
-        return [...prevItems, { title, price, itemCount }];
-    
-      }
-    
+    return prevItems.map(prevItem =>
+      prevItem.title === title
+        ? { ...prevItem, itemCount: Number(prevItem.itemCount) + Number(itemCount) }
+        : prevItem
+    );
+
+  } else {
+
+    return [...prevItems, { title, price, itemCount }];
+
+  }
+
 
       
     })

@@ -5,6 +5,8 @@ import NavBar from "./NavBar";
 import Home from "./home";
 import Shopping from "./shopping"
 import Cart from "./cart"
+import "./index.css"
+ 
 
 const router = createBrowserRouter([
   {
