@@ -8,31 +8,38 @@ const Shopping = () => {
 
   return (
     <>
-      <h1>Shopping Page</h1>
+      <div className="flex-1 flex flex-col items-center">
 
-      <ProductCards
-        productNum={5}
-        cartCount={cartCount}
-        setCartCount={setCartCount}
-        cartItems={cartItems}
-        setCartItems={setCartItems}
-      />
+        <h1 >Shopping Page</h1>
 
-      <ProductCards
-        productNum={6}
-        cartCount={cartCount}
-        setCartCount={setCartCount}
-        cartItems={cartItems}
-        setCartItems={setCartItems}
-      />
+        <div className="flex-1 flex gap-3">
 
-      <ProductCards
-        productNum={7}
-        cartCount={cartCount}
-        setCartCount={setCartCount}
-        cartItems={cartItems}
-        setCartItems={setCartItems}
-      />
+          <ProductCards
+            productNum={5}
+            cartCount={cartCount}
+            setCartCount={setCartCount}
+            cartItems={cartItems}
+            setCartItems={setCartItems}
+          />
+
+          <ProductCards
+            productNum={6}
+            cartCount={cartCount}
+            setCartCount={setCartCount}
+            cartItems={cartItems}
+            setCartItems={setCartItems}
+          />
+
+          <ProductCards
+            productNum={7}
+            cartCount={cartCount}
+            setCartCount={setCartCount}
+            cartItems={cartItems}
+            setCartItems={setCartItems}
+          />
+        </div>
+
+      </div>
     </>
   );
 };
@@ -112,39 +119,49 @@ if (hasCartItem) {
 
   return (
     <>
-      <div>
+      {/* --- MAIN LAYOUT CONTAINER --- */}
+      <div className=" flex flex-col h-full w-full">
+
+        {/* ---Child containing title, image, price  --- */}      
+        <div className="flex-1 flex flex-col items-center">
+
+          <div className="">{title}</div>
+
+          <div className="flex items-center justify-center  h-32 w-32">
+            <img className = "h-full w-full object-contain"src={imageURL} />
+          </div>
+
+          <div className="">${price}</div>
+        </div>
+        
+        {/* --- child div containing addcart with plus/minus --- */}
         <div>
-          <div>
-            {title}
-            <img src={imageURL} />
-            ${price}
-          </div>
-          <div className="itemQuantityParent">
-            <button className="decrement" onClick={decrementItem}>
-              -
-            </button>
+          <button className="decrement" onClick={decrementItem}>
+            -
+          </button>
 
-            <input
-              type="number"
-              min="1"
-              max="10"
-              step="1"
-              name="itemQuantity"
-              id="itemQuantity"
-              value={itemCount}
-              onChange={inputNumber}
-            />
+          <input
+            type="number"
+            min="1"
+            max="10"
+            step="1"
+            name="itemQuantity"
+            id="itemQuantity"
+            value={itemCount}
+            onChange={inputNumber}
+          />
 
-            <button className="increment" onClick={incrementItem}>
-              +
-            </button>
-          </div>
-
-          <button onClick={() => {incrementCartData(); sendInfo(); console.log(cartItems)}}>
-            Add To Cart
+          <button className="increment" onClick={incrementItem}>
+            +
           </button>
         </div>
+        {/* --- child containing add button --- */}
+        <button onClick={() => { incrementCartData(); sendInfo(); console.log(cartItems) }}>
+          Add To Cart
+        </button>
+
       </div>
+
     </>
   );
 };

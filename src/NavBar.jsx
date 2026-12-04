@@ -9,7 +9,7 @@ const NavBar = () => {
   const [cartItems, setCartItems] = useState([]);
 
   return (
-    <div className = "flex flex-col min-h-100dvh"> 
+    <div className = "flex flex-col min-h-[dvh]"> 
 
       <ul className = "flex justify-around items-center  h-[20dvh] bg-black" >
 
@@ -47,7 +47,7 @@ const NavBar = () => {
 
       
 
-      <div className = "flex-1">
+      <div className = "flex-1 flex flex-col">
         <Outlet context={[cartCount, setCartCount, cartItems, setCartItems]} />
       </div> 
 
