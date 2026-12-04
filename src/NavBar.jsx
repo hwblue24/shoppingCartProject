@@ -2,6 +2,7 @@
 import { Outlet } from "react-router";
 import { Link } from "react-router";
 import { useState } from "react";
+import BarbedHeart from "./assets/heartBarbedWire.svg"
 
 const NavBar = () => {
   const [cartCount, setCartCount] = useState(null);
@@ -10,19 +11,41 @@ const NavBar = () => {
   return (
     <div className = "flex flex-col min-h-100dvh"> 
 
-      <ul className = "flex justify-around items-center  h-[10dvh]" >
-        <li>
-          <Link to="">Home</Link>
+      <ul className = "flex justify-around items-center  h-[20dvh] bg-black" >
+
+        <li className = "p-8 text-lg">
+          <div className="relative flex items-center justify-center size-28"> 
+            <img className = "absolute inset-0 w-full h-full invert pointer-events-none" 
+            src={BarbedHeart} 
+            alt="Barbed heart" 
+            />
+            <Link className = "relative z-10 text-white" to="/">Home</Link>
+          </div>
         </li>
-        <li>
-          <Link to="shopping">Shopping</Link>
+
+        <li className = "flex p-8 text-lg">
+          <div className="relative flex items-center justify-center size-28">
+            <img className = "absolute inset-0 w-full h-full invert pointer-events-none" 
+            src={BarbedHeart} 
+            alt="Barbed heart" />
+            <Link className = "relative z-10 text-white" to="shopping">Shopping</Link>
+          </div>
         </li>
-        <li>
-          <Link to="cart">Cart{cartCount}</Link>
+
+
+        <li className = "p-8 text-lg">
+          <div className="relative flex items-center justify-center size-28 ">
+            <img className = "absolute inset-0 w-full h-full invert pointer-events-none" 
+            src={BarbedHeart} 
+            alt="Barbed heart" />
+            <Link className = "relative z-10 text-white" to="cart">Cart{cartCount}</Link>
+          </div>
         </li>
       </ul>
 
-      <hr />
+     
+
+      
 
       <div className = "flex-1">
         <Outlet context={[cartCount, setCartCount, cartItems, setCartItems]} />
