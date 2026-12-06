@@ -8,9 +8,9 @@ const Shopping = () => {
 
   return (
     <>
-      <div className="flex-1 flex flex-col items-center">
+      <div className="flex-1 flex flex-col items-center gap-5">
 
-        <h1 >Shopping Page</h1>
+        <h1 className="text-4xl" >Shop</h1>
 
         <div className="flex-1 flex gap-3">
 
@@ -120,27 +120,30 @@ if (hasCartItem) {
   return (
     <>
       {/* --- MAIN LAYOUT CONTAINER --- */}
-      <div className=" flex flex-col h-full w-full">
+      <div className=" flex flex-col h-full w-full gap-5 border-3">
 
         {/* ---Child containing title, image, price  --- */}      
-        <div className="flex-1 flex flex-col items-center">
+        <div className="flex-1 flex flex-col items-center gap-5">
 
-          <div className="">{title}</div>
+          <div className="text-white bg-black h-14 w-full">{title}</div>
 
           <div className="flex items-center justify-center  h-32 w-32">
             <img className = "h-full w-full object-contain"src={imageURL} />
           </div>
 
-          <div className="">${price}</div>
+          <div className="text-3xl">${price}</div>
         </div>
         
         {/* --- child div containing addcart with plus/minus --- */}
-        <div>
-          <button className="decrement" onClick={decrementItem}>
-            -
+        <div className="flex justify-center ">
+          <button className="size-10 text-lg border-t border-b border-l justify-center item-center" 
+          onClick={decrementItem}>
+            &minus;
           </button>
 
           <input
+            className="text-center text-lg size-10 border-t border-b 
+            appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
             type="number"
             min="1"
             max="10"
@@ -151,12 +154,16 @@ if (hasCartItem) {
             onChange={inputNumber}
           />
 
-          <button className="increment" onClick={incrementItem}>
+          <button className=" size-10 text-lg border-t border-b border-r" 
+          onClick={incrementItem}>
             +
           </button>
         </div>
+
         {/* --- child containing add button --- */}
-        <button onClick={() => { incrementCartData(); sendInfo(); console.log(cartItems) }}>
+        <button 
+          className="text-white bg-black"
+          onClick={() => { incrementCartData(); sendInfo(); console.log(cartItems) }}>
           Add To Cart
         </button>
 

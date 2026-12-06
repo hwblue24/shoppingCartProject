@@ -9,7 +9,7 @@ const NavBar = () => {
   const [cartItems, setCartItems] = useState([]);
 
   return (
-    <div className = "flex flex-col min-h-[dvh]"> 
+    <div className = "flex flex-col min-h-[dvh] gap-10"> 
 
       <ul className = "flex justify-around items-center  h-[20dvh] bg-black" >
 
