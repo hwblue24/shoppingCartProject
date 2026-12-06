@@ -8,14 +8,14 @@ const Shopping = () => {
 
   return (
     <>
-      <div className="flex-1 flex flex-col items-center gap-5">
+      <div className="flex-1 flex flex-col items-center gap-10">
 
         <h1 className="text-4xl" >Shop</h1>
 
-        <div className="flex-1 flex gap-3">
+        <div className="flex-1 flex gap-3 flex-wrap justify-evenly">
 
           <ProductCards
-            productNum={5}
+            productNum={182}
             cartCount={cartCount}
             setCartCount={setCartCount}
             cartItems={cartItems}
@@ -23,7 +23,7 @@ const Shopping = () => {
           />
 
           <ProductCards
-            productNum={6}
+            productNum={183}
             cartCount={cartCount}
             setCartCount={setCartCount}
             cartItems={cartItems}
@@ -31,12 +31,40 @@ const Shopping = () => {
           />
 
           <ProductCards
-            productNum={7}
+            productNum={184}
             cartCount={cartCount}
             setCartCount={setCartCount}
             cartItems={cartItems}
             setCartItems={setCartItems}
           />
+
+          <ProductCards
+            productNum={190}
+            cartCount={cartCount}
+            setCartCount={setCartCount}
+            cartItems={cartItems}
+            setCartItems={setCartItems}
+          />
+
+          <ProductCards
+            productNum={191}
+            cartCount={cartCount}
+            setCartCount={setCartCount}
+            cartItems={cartItems}
+            setCartItems={setCartItems}
+          />
+
+          <ProductCards
+            productNum={192}
+            cartCount={cartCount}
+            setCartCount={setCartCount}
+            cartItems={cartItems}
+            setCartItems={setCartItems}
+          />
+        </div>
+
+        <div className="bg-black text-lg text-white w-full flex justify-center">
+          Established 2026 H+D 
         </div>
 
       </div>
@@ -52,11 +80,11 @@ const ProductCards = ({cartCount, setCartCount, cartItems, setCartItems, product
   const [price, setPrice] = useState(null)
 
   useEffect(() => {
-    fetch(`https://fakestoreapi.com/products/${productNum}`)
+    fetch(`https://dummyjson.com/products/${productNum}`)
       .then((response) => response.json())
       .then((response) => {
 
-        setImageURL(response.image)
+        setImageURL(response.thumbnail)
         setTitle(response.title)
         setPrice(response.price)
 
@@ -120,7 +148,7 @@ if (hasCartItem) {
   return (
     <>
       {/* --- MAIN LAYOUT CONTAINER --- */}
-      <div className=" flex flex-col h-full w-full gap-5 border-3">
+      <div className=" flex flex-col h-full w-100 gap-5 border-3">
 
         {/* ---Child containing title, image, price  --- */}      
         <div className="flex-1 flex flex-col items-center gap-5">
