@@ -9,7 +9,9 @@ const NavBar = () => {
   const [cartItems, setCartItems] = useState([]);
 
   return (
-    <div className = "flex flex-col min-h-[dvh] gap-10"> 
+    <>
+    <h1 className=" text-purple-800 text-4xl text-center ">DarklyDB</h1>
+    <div className = "flex flex-col min-h-[dvh] gap-10 "> 
 
       <ul className = "flex justify-around items-center  h-[20dvh] bg-black" >
 
@@ -52,6 +54,7 @@ const NavBar = () => {
       </div> 
 
     </div>
+    </>
   )
 };
 
