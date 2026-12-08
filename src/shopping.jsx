@@ -1,10 +1,10 @@
 
-import {useEffect, useState} from "react"
+import { useEffect, useState } from "react"
 import { useOutletContext } from "react-router";
 
 const Shopping = () => {
   const [cartCount, setCartCount, cartItems, setCartItems] = useOutletContext();
-  
+
 
   return (
     <>
@@ -64,7 +64,7 @@ const Shopping = () => {
         </div>
 
         <div className="bg-black text-lg text-white w-full flex justify-center">
-          Established 2026 H+D 
+          Established 2026 H+D
         </div>
 
       </div>
@@ -72,7 +72,7 @@ const Shopping = () => {
   );
 };
 
-const ProductCards = ({cartCount, setCartCount, cartItems, setCartItems, productNum}) => {
+const ProductCards = ({ cartCount, setCartCount, cartItems, setCartItems, productNum }) => {
 
   const [itemCount, setItemCount] = useState(1);
   const [imageURL, setImageURL] = useState(null);
@@ -116,31 +116,26 @@ const ProductCards = ({cartCount, setCartCount, cartItems, setCartItems, product
 
   const sendInfo = () => {
 
-    
-
     setCartItems((prevItems) => {
 
       // if the cartItems is not empty and has
       // at least 1 object check to see if that object is already included
-      
-      const hasCartItem = prevItems.some(prevItem => prevItem.title === title) 
-      
-if (hasCartItem) {
 
-    return prevItems.map(prevItem =>
-      prevItem.title === title
-        ? { ...prevItem, itemCount: Number(prevItem.itemCount) + Number(itemCount) }
-        : prevItem
-    );
+      const hasCartItem = prevItems.some(prevItem => prevItem.title === title)
 
-  } else {
+      if (hasCartItem) {
 
-    return [...prevItems, { title, price, itemCount }];
+        return prevItems.map(prevItem =>
+          prevItem.title === title
+            ? { ...prevItem, itemCount: Number(prevItem.itemCount) + Number(itemCount) }
+            : prevItem
+        );
 
-  }
+      } else {
 
+        return [...prevItems, { title, price, itemCount, imageURL }];
 
-      
+      }
     })
 
   };
@@ -150,22 +145,22 @@ if (hasCartItem) {
       {/* --- MAIN LAYOUT CONTAINER --- */}
       <div className=" flex flex-col h-full w-100 gap-5 border-3">
 
-        {/* ---Child containing title, image, price  --- */}      
+        {/* ---Child containing title, image, price  --- */}
         <div className="flex-1 flex flex-col items-center gap-5">
 
           <div className="text-white bg-black h-14 w-full">{title}</div>
 
           <div className="flex items-center justify-center  h-32 w-32">
-            <img className = "h-full w-full object-contain"src={imageURL} />
+            <img className="h-full w-full object-contain" src={imageURL} />
           </div>
 
           <div className="text-3xl">${price}</div>
         </div>
-        
-        {/* --- child div containing addcart with plus/minus --- */}
+
+        {/* --- child div containing add cart with plus/minus --- */}
         <div className="flex justify-center ">
-          <button className="size-10 text-lg border-t border-b border-l justify-center item-center" 
-          onClick={decrementItem}>
+          <button className="size-10 text-lg border-t border-b border-l justify-center item-center"
+            onClick={decrementItem}>
             &minus;
           </button>
 
@@ -182,14 +177,14 @@ if (hasCartItem) {
             onChange={inputNumber}
           />
 
-          <button className=" size-10 text-lg border-t border-b border-r" 
-          onClick={incrementItem}>
+          <button className=" size-10 text-lg border-t border-b border-r"
+            onClick={incrementItem}>
             +
           </button>
         </div>
 
         {/* --- child containing add button --- */}
-        <button 
+        <button
           className="text-white bg-black"
           onClick={() => { incrementCartData(); sendInfo(); console.log(cartItems) }}>
           Add To Cart
