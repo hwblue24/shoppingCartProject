@@ -1,10 +1,11 @@
 
 import { useOutletContext } from "react-router";
 
+
 const Cart = () => {
-
-  const [cartCount, , cartItems, ] = useOutletContext();
-
+  
+  const [cartCount, setCartCount, cartItems, setCartItems] = useOutletContext();
+  
   const subTotal = cartItems.reduce((subTotal, item) => {
     return subTotal + (item.price * item.itemCount)
   }, 0)
@@ -12,6 +13,39 @@ const Cart = () => {
   const total = subTotal*1.13
 
   const roundTotal = total.toFixed(2)
+
+
+  const inputNumber = (e) => {
+    if (e.target.value === "" || (e.target.value > 0 && e.target.value < 11)) {
+      setItemCount(e.target.value);
+    }
+  };
+
+  const incrementItem = (clickedItem) => {
+    if (clickedItem.itemCount < 10) {
+      setCartItems((prevCartItems) => {
+        return prevCartItems.map(cartItem =>
+            cartItem.title === clickedItem.title
+              ? { ...cartItem, itemCount: Number(cartItem.itemCount) + 1 }
+              : cartItem
+          );
+      })
+    }
+  };
+
+  const decrementItem = (clickedItem) => {
+    if (clickedItem.itemCount > 1) {
+      setCartItems((prevCartItems) => {
+        return prevCartItems.map(cartItem =>
+            cartItem.title === clickedItem.title
+              ? { ...cartItem, itemCount: Number(cartItem.itemCount) - 1 }
+              : cartItem
+          );
+      })
+    }
+  };
+
+ 
 
   /*const product = cartItems.map(item => 
     //inside - product layout i had used flex and it wasn't a good idea AI suggested grid and fixed it below. 
@@ -47,7 +81,32 @@ const Cart = () => {
         {/* Column 2: Takes up all remaining space (1fr) */}
         <div className="flex flex-col justify-center">
           <div>{item.title}</div>
-          <div>QTY: {item.itemCount}</div>
+
+          <div>
+            <button className="size-10 text-lg border-t border-b border-l justify-center item-center"
+              onClick={()=>decrementItem(item)}>
+              &minus;
+            </button>
+
+            <input
+              className="text-center text-lg size-10 border-t border-b
+              appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              type="number"
+              min="1"
+              max="10"
+              step="1"
+              name="itemQuantity"
+              id="itemQuantity"
+              value={item.itemCount}
+              onChange={inputNumber}
+            />
+
+            <button className=" size-10 text-lg border-t border-b border-r"
+            onClick={()=>incrementItem(item)}>
+              +
+            </button>
+
+          </div>
         </div>
     
         {/* Column 3: Shrinks to fit content, aligned right */}
@@ -63,21 +122,22 @@ const Cart = () => {
 
   return (
     //think of this as the big picture the cart, the items and the prices 
-    <div className="flex justify-center gap-30">
-
-      <div className="flex flex-col">
+    <div className="flex justify-center gap-5">
+      <div className="flex flex-col  bg-purple-500 rounded-md">
         <h1>Cart</h1>
         {product}
       </div>
 
-      <div>
-        <h1>Order Summary</h1>
+      <div className="flex flex-col bg-amber-400 rounded-md self-start">
+        <h1>Order Summary </h1>
+        <h2>Items:{cartCount}</h2>
         <div>
-          Sub Total: { subTotal}
+          Sub-Total: { subTotal}
         </div>
         <div>
           Total: {roundTotal}
         </div>
+        <button className=" bg-purple-500 rounded-md">Check-Out</button>
       </div>
       
 
