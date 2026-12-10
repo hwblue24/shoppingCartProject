@@ -10,7 +10,7 @@ const Cart = () => {
     return subTotal + (item.price * item.itemCount)
   }, 0)
 
-  const total = subTotal*1.13
+  const total = (subTotal*1.13)
 
   const roundTotal = total.toFixed(2)
 
@@ -41,6 +41,8 @@ const Cart = () => {
       })
     }
   };
+
+  
 
   const decrementItem = (clickedItem) => {
     if(clickedItem.itemCount === 1) {
@@ -150,7 +152,7 @@ const Cart = () => {
         <h1>Order Summary </h1>
         <h2>Items:{cartCount}</h2>
         <div>
-          Sub-Total: { subTotal}
+          Sub-Total: { subTotal.toFixed(2)}
         </div>
         <div>
           Total: {roundTotal}
