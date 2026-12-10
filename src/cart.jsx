@@ -15,18 +15,27 @@ const Cart = () => {
   const roundTotal = total.toFixed(2)
 
 
-  const inputNumber = (e) => {
+  const inputNumber = (e, targetItem) => {
     if (e.target.value === "" || (e.target.value > 0 && e.target.value < 11)) {
-      setItemCount(e.target.value);
+      setCartItems((prevCartItems) => {
+        return prevCartItems.map(cartItem =>
+            cartItem.title === targetItem.title
+              ? { ...cartItem, itemCount: (e.target.value) }
+              : cartItem
+          );
+      })
+      
     }
   };
 
   const incrementItem = (clickedItem) => {
-    if (clickedItem.itemCount < 10) {
+    if (Number(clickedItem.itemCount < 10)) {
+      setCartCount(cartCount+1);
       setCartItems((prevCartItems) => {
         return prevCartItems.map(cartItem =>
             cartItem.title === clickedItem.title
               ? { ...cartItem, itemCount: Number(cartItem.itemCount) + 1 }
+              
               : cartItem
           );
       })
@@ -34,7 +43,16 @@ const Cart = () => {
   };
 
   const decrementItem = (clickedItem) => {
+    if(clickedItem.itemCount === 1) {
+      setCartCount(null);
+      setCartItems((prevCartItems)=> {
+        return prevCartItems.filter(cartItem => 
+          cartItem.title !== clickedItem.title
+        )
+      })
+    }
     if (clickedItem.itemCount > 1) {
+      setCartCount(cartCount-1);
       setCartItems((prevCartItems) => {
         return prevCartItems.map(cartItem =>
             cartItem.title === clickedItem.title
@@ -98,7 +116,7 @@ const Cart = () => {
               name="itemQuantity"
               id="itemQuantity"
               value={item.itemCount}
-              onChange={inputNumber}
+              onChange={(e)=> inputNumber(e, item)}
             />
 
             <button className=" size-10 text-lg border-t border-b border-r"
