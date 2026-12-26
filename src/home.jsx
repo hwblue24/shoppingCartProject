@@ -1,18 +1,24 @@
-import { useState } from "react";
+import { gsap } from "gsap";
+import { useGSAP } from "@gsap/react";
+import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
+gsap.registerPlugin(useGSAP, DrawSVGPlugin);
+
 const Home = () => {
+  useGSAP (() => {
+    
 
-  const [homePageImg, setHomePageImage] = useState("https://plus.unsplash.com/premium_photo-1744954006511-5c200f95875d?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D")
-
+  })
+  
 
   return (
     <div className="flex flex-col items-center gap-5">
-      <div>
-        <img className = "size-140"
-        src={homePageImg}/>
-      </div>
+          
+   
+
+
       <div className="bg-black text-lg text-white w-full flex justify-center">
-          Established 2026 H+D 
-        </div>
+        Established 2026 H+D
+      </div>
     </div>
   );
 };
