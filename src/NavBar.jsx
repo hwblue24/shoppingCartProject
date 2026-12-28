@@ -32,13 +32,20 @@ const Intro = () => {
       yoyo:true,
       ease:"elastic.out(5,0.4)"
     },"-=1.5")
+    tl.to(".rectangle",
+      {duration:2,
+      scale:350,
+      transformOrigin:"49.4% 43%",
+      ease:"power1.out"
+      }
+    )
     
   
   })
 
 return (
   <svg
-    className="rectangle fixed inset-0 z-20 h-dvh w-dvw"
+    className=" rectangle fixed inset-0 z-20 h-dvh w-dvw"
     xmlns="http://w3.org"
   >
     <defs>
@@ -87,32 +94,24 @@ const NavBar = () => {
     <>
     <Intro/>
     
-    <div className="hidden z-0">
-      <h1 className=" text-purple-800 text-4xl text-center ">DarklyDB</h1>
+    <div className=" z-0">
+      
       <div className = "flex flex-col min-h-[dvh] gap-10 ">
-        <ul className = "flex justify-around items-center  h-[20dvh] bg-black" >
+        <ul className = "flex justify-around items-center  h-[5dvh] bg-black" >
           <li className = "p-8 text-lg">
             <div className="relative flex items-center justify-center size-28">
-              <img className = "absolute inset-0 w-full h-full invert pointer-events-none"
-              src={BarbedHeart}
-              alt="Barbed heart"
-              />
+              
               <Link className = "relative z-10 text-white" to="/">Home</Link>
             </div>
           </li>
           <li className = "flex p-8 text-lg">
             <div className="relative flex items-center justify-center size-28">
-              <img className = "absolute inset-0 w-full h-full invert pointer-events-none"
-              src={BarbedHeart}
-              alt="Barbed heart" />
+
               <Link className = "relative z-10 text-white" to="shopping">Shopping</Link>
             </div>
           </li>
           <li className = "p-8 text-lg">
             <div className="relative flex items-center justify-center size-28 ">
-              <img className = "absolute inset-0 w-full h-full invert pointer-events-none"
-              src={BarbedHeart}
-              alt="Barbed heart" />
               <Link className = "relative z-10 text-white" to="cart">Cart{cartCount}</Link>
             </div>
           </li>
